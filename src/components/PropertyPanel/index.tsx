@@ -1,0 +1,2 @@
+export { PropertyPanel } from './PropertyPanel'
+
