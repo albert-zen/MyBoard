@@ -3,7 +3,7 @@ import { Handle, Position, NodeProps, useReactFlow } from '@xyflow/react'
 import type { BoardNodeData } from '@/types'
 
 // Implements: .ai-contracts/feature-node-text-edit/CONTRACT.md#R1
-export const CylinderNode = memo(({ id, data }: NodeProps) => {
+export const CylinderNode = memo(({ id, data, selected }: NodeProps) => {
   const nodeData = data as BoardNodeData
   const [isEditing, setIsEditing] = useState(false)
   const { setNodes } = useReactFlow()
@@ -44,13 +44,20 @@ export const CylinderNode = memo(({ id, data }: NodeProps) => {
   }, [])
 
   const style = nodeData.style || {}
-  const bgColor = style.backgroundColor || '#e5e7eb'
-  const borderColor = style.borderColor || '#9ca3af'
+  const bgColor = style.backgroundColor || '#e2e8f0'
+  const borderColor = style.borderColor || '#94a3b8'
 
   return (
-    <div className="relative min-w-[120px]" style={{ color: style.textColor || '#000000', fontSize: style.fontSize || 14 }}>
-      <Handle type="target" position={Position.Top} style={{ top: 8 }} />
-      <Handle type="target" position={Position.Left} style={{ top: '50%' }} />
+    <div 
+      className="relative min-w-[120px] transition-all" 
+      style={{ 
+        color: style.textColor || '#1e293b', 
+        fontSize: style.fontSize || 14,
+        filter: selected ? 'drop-shadow(0 0 0 2px #3b82f6) drop-shadow(0 4px 12px rgba(59,130,246,0.25))' : 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))',
+      }}
+    >
+      <Handle type="target" position={Position.Top} style={{ top: 8 }} className="!bg-gray-400 !border-white hover:!bg-blue-500" />
+      <Handle type="target" position={Position.Left} style={{ top: '50%' }} className="!bg-gray-400 !border-white hover:!bg-blue-500" />
       {/* 圆柱体顶部椭圆 */}
       <svg width="100%" height="20" viewBox="0 0 120 20" preserveAspectRatio="none">
         <ellipse cx="60" cy="10" rx="60" ry="10" fill={bgColor} stroke={borderColor} strokeWidth="2" />
@@ -74,7 +81,7 @@ export const CylinderNode = memo(({ id, data }: NodeProps) => {
           onDoubleClick={handleDoubleClick}
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
-          className="outline-none text-center whitespace-pre-wrap min-w-[20px]"
+          className="outline-none text-center whitespace-pre-wrap min-w-[20px] font-medium"
           style={{ cursor: isEditing ? 'text' : 'inherit' }}
         >
           {nodeData.label || '数据库'}
@@ -84,8 +91,8 @@ export const CylinderNode = memo(({ id, data }: NodeProps) => {
       <svg width="100%" height="20" viewBox="0 0 120 20" preserveAspectRatio="none" style={{ marginTop: -1 }}>
         <ellipse cx="60" cy="10" rx="60" ry="10" fill={bgColor} stroke={borderColor} strokeWidth="2" />
       </svg>
-      <Handle type="source" position={Position.Bottom} style={{ bottom: 8 }} />
-      <Handle type="source" position={Position.Right} style={{ top: '50%' }} />
+      <Handle type="source" position={Position.Bottom} style={{ bottom: 8 }} className="!bg-gray-400 !border-white hover:!bg-blue-500" />
+      <Handle type="source" position={Position.Right} style={{ top: '50%' }} className="!bg-gray-400 !border-white hover:!bg-blue-500" />
     </div>
   )
 })

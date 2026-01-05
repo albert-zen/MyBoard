@@ -3,7 +3,7 @@ import { NodeProps, useReactFlow } from '@xyflow/react'
 import type { BoardNodeData } from '@/types'
 
 // Implements: .ai-contracts/feature-node-text-edit/CONTRACT.md#R1
-export const TextNode = memo(({ id, data }: NodeProps) => {
+export const TextNode = memo(({ id, data, selected }: NodeProps) => {
   const nodeData = data as BoardNodeData
   const [isEditing, setIsEditing] = useState(false)
   const { setNodes } = useReactFlow()
@@ -53,12 +53,13 @@ export const TextNode = memo(({ id, data }: NodeProps) => {
       onDoubleClick={handleDoubleClick}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-      className="outline-none whitespace-pre-wrap font-bold min-w-[20px]"
+      className="outline-none whitespace-pre-wrap font-bold min-w-[20px] transition-all"
       style={{
-        color: style.textColor || '#000000',
-        fontSize: style.fontSize || 18,
+        color: style.textColor || '#1e293b',
+        fontSize: style.fontSize || 20,
         cursor: isEditing ? 'text' : 'inherit',
         padding: '4px 8px',
+        textShadow: selected ? '0 0 8px rgba(59,130,246,0.5)' : 'none',
       }}
     >
       {nodeData.label || '文本'}

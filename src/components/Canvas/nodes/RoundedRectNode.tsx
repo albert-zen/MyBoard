@@ -3,7 +3,7 @@ import { Handle, Position, NodeProps, useReactFlow } from '@xyflow/react'
 import type { BoardNodeData } from '@/types'
 
 // Implements: .ai-contracts/feature-node-text-edit/CONTRACT.md#R1
-export const RoundedRectNode = memo(({ id, data }: NodeProps) => {
+export const RoundedRectNode = memo(({ id, data, selected }: NodeProps) => {
   const nodeData = data as BoardNodeData
   const [isEditing, setIsEditing] = useState(false)
   const { setNodes } = useReactFlow()
@@ -47,18 +47,21 @@ export const RoundedRectNode = memo(({ id, data }: NodeProps) => {
 
   return (
     <div
-      className="min-w-[100px] min-h-[40px] flex items-center justify-center"
+      className="min-w-[100px] min-h-[40px] flex items-center justify-center transition-shadow"
       style={{
         backgroundColor: style.backgroundColor || '#f97316',
-        border: `${style.borderWidth || 2}px solid ${style.borderColor || '#ea580c'}`,
+        border: `${style.borderWidth || 0}px solid ${style.borderColor || '#ea580c'}`,
         color: style.textColor || '#ffffff',
         fontSize: style.fontSize || 14,
-        padding: '8px 16px',
+        padding: '10px 18px',
         borderRadius: 12,
+        boxShadow: selected 
+          ? '0 0 0 2px #3b82f6, 0 4px 12px rgba(59,130,246,0.25)' 
+          : '0 2px 8px rgba(249,115,22,0.3)',
       }}
     >
-      <Handle type="target" position={Position.Top} />
-      <Handle type="target" position={Position.Left} />
+      <Handle type="target" position={Position.Top} className="!bg-white/50 !border-white hover:!bg-white" />
+      <Handle type="target" position={Position.Left} className="!bg-white/50 !border-white hover:!bg-white" />
       <div
         ref={textRef}
         contentEditable={isEditing}
@@ -66,13 +69,13 @@ export const RoundedRectNode = memo(({ id, data }: NodeProps) => {
         onDoubleClick={handleDoubleClick}
         onBlur={handleBlur}
         onKeyDown={handleKeyDown}
-        className="outline-none text-center whitespace-pre-wrap min-w-[20px]"
+        className="outline-none text-center whitespace-pre-wrap min-w-[20px] font-medium"
         style={{ cursor: isEditing ? 'text' : 'inherit' }}
       >
         {nodeData.label || '圆角矩形'}
       </div>
-      <Handle type="source" position={Position.Bottom} />
-      <Handle type="source" position={Position.Right} />
+      <Handle type="source" position={Position.Bottom} className="!bg-white/50 !border-white hover:!bg-white" />
+      <Handle type="source" position={Position.Right} className="!bg-white/50 !border-white hover:!bg-white" />
     </div>
   )
 })
